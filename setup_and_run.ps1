@@ -13,7 +13,7 @@
 # =============================================================
 
 # ---- 0. YOUR GEMINI API KEY - paste it between the quotes ----
-$GEMINI_KEY = "PASTE_YOUR_GEMINI_KEY_HERE"
+$GEMINI_KEY = "AQ.Ab8RN6IKS2DRT2m1CLZWys47E3xYAdOYmzwep6I-3CpdIkRQ3Q"
 # ---------------------------------------------------------------
 
 # --- 1. Go to the project folder -------------------------------
