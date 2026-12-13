@@ -1,0 +1,4 @@
+SpeechRecognition>=3.10.0
+PyAudio>=0.2.14
+google-genai>=1.10.0
+pywin32>=306; sys_platform == "win32"
