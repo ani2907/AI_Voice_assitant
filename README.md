@@ -143,14 +143,4 @@ A spoken number works too: “Send WhatsApp message to nine eight seven six five
 
 ---
 
-## 6. Before submitting the report DOCX
 
-**Fill every `[placeholder]`:** school name, class/section, session, team & roll numbers, teacher, principal, dates in the 30-hour plan & meeting log, student names in §11, video URL & password in §12.2.
-
-**Gemini wording swaps** (the template says “OpenAI”; you used Gemini):
-- §5.3 Chosen Solution: “OpenAI API” → “Google Gemini API”
-- §7.1 Conversational Text Data: “OpenAI ChatGPT language model” → “Google Gemini language model”
-- §8.1 table row Text Generation: “OpenAI API” → “Google Gemini API (gemini-3.5-flash-lite)”
-- §8.2: “the OpenAI client” → “the Google Gemini client”
-
-**Submission (§12.2):** upload the 3-minute pitch video to YouTube/Vimeo, paste the URL, and submit via https://flaunch.io (1M1B India AI Youth Awards) / contact@flaunch.io.
