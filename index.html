@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sahayak — AI Voice Assistant</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; text-align: center; }
+    button { padding: 14px 24px; font-size: 18px; border-radius: 10px; border: none; cursor: pointer; margin: 6px; }
+    #micBtn { background: #2563eb; color: white; width: 100%; font-size: 20px; }
+    #micBtn.listening { background: #dc2626; }
+    .box { background: #f3f4f6; padding: 16px; border-radius: 10px; margin: 16px 0; text-align: left; }
+    .phrase-btn { background: #e5e7eb; font-size: 14px; padding: 10px 14px; }
+  </style>
+</head>
+<body>
+  <h1>Sahayak AI Voice Assistant</h1>
+  <button id="micBtn">🎤 Tap to Speak</button>
+
+  <div class="box">
+    <p><strong>You:</strong> <span id="userText">—</span></p>
+    <p><strong>Assistant:</strong> <span id="botText">Hello, I am your Assistive AI Voice Assistant. How can I help you today?</span></p>
+  </div>
+
+  <h3>Communication Mode (Tap to Speak Aloud)</h3>
+  <div>
+    {% for phrase in quick_phrases %}
+      <button class="phrase-btn" onclick="speak('{{ phrase }}')">{{ phrase }}</button>
+    {% endfor %}
+  </div>
+
+  <script>
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = "en-IN";
+
+    const micBtn = document.getElementById("micBtn");
+    const userText = document.getElementById("userText");
+    const botText = document.getElementById("botText");
+
+    function speak(text) {
+      botText.textContent = text;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    }
+
+    micBtn.onclick = () => {
+      micBtn.classList.add("listening");
+      micBtn.textContent = "Listening...";
+      recognition.start();
+    };
+
+    recognition.onresult = async (event) => {
+      const transcript = event.results[0][0].transcript;
+      userText.textContent = transcript;
+      micBtn.classList.remove("listening");
+      micBtn.textContent = "🎤 Tap to Speak";
+
+      const res = await fetch("/api/command", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ command: transcript })
+      });
+      const data = await res.json();
+      speak(data.reply);
+      if (data.open_url) window.open(data.open_url, "_blank");
+    };
+
+    recognition.onerror = () => {
+      micBtn.classList.remove("listening");
+      micBtn.textContent = "🎤 Tap to Speak";
+    };
+  </script>
+</body>
+</html>
